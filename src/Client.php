@@ -1345,11 +1345,8 @@ class Client
             $result['error'] = true;
             $result['errorcode'] = 0;
             $result['errormessage'] = curl_error($curlSession);
-            curl_close($curlSession);
             return $result;
         }
-
-        curl_close($curlSession);
 
         if ($headerInfo['http_code'] == '429') {
             return $this->handleRateLimitReached($endpoint, $params, $method, $filters);
